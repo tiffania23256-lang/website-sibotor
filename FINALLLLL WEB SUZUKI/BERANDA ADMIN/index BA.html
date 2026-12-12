@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Sibotor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #003399;
+            --primary-dark: #002266;
+            --primary-light: #1a4fb8;
+            --primary-soft: #eef2ff;
+            --surface: #ffffff;
+            --bg: #f5f7fb;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --sidebar-width: 245px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Sidebar Kiri Penuh */
+        .sidebar {
+            width: var(--sidebar-width);
+            flex-shrink: 0;
+            background: var(--primary);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 0 24px 16px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 120;
+            transition: transform 0.25s ease;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px 20px;
+        }
+
+        .sidebar-brand-box {
+            background: #ffffff;
+            padding: 6px 10px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-brand-box img {
+            height: 30px;
+            width: auto;
+            max-width: 125px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .sidebar-brand-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: #ffffff;
+        }
+
+        .sidebar-section {
+            margin-bottom: 10px;
+            padding-right: 12px;
+        }
+
+        /* Tombol Accordion Grup Menu */
+        .accordion-trigger {
+            width: 100%;
+            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.18s ease;
+        }
+
+        .accordion-trigger:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .accordion-arrow {
+            font-size: 11px;
+            transition: transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .accordion-trigger[aria-expanded="true"] .accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .accordion-panel {
+            display: none;
+            padding-top: 6px;
+        }
+
+        .accordion-panel.open {
+            display: block;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-item-btn {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.9);
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.18s ease;
+        }
+
+        .nav-item-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .nav-item-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .nav-item-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .nav-count {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+
+        .nav-item-btn.active .nav-count {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .sidebar-select {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .sidebar-select option {
+            color: var(--text);
+            background: #ffffff;
+        }
+
+        .sidebar-footer {
+            padding: 12px 12px 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-side {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            transition: all 0.18s ease;
+        }
+
+        .btn-side:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* Area Kanan */
+        .main-wrapper {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Topbar Putih Bersih */
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topbar-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .topbar-search {
+            position: relative;
+            flex: 0 1 320px;
+            min-width: 180px;
+        }
+
+        .topbar-search input {
+            width: 100%;
+            padding: 8px 14px 8px 36px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .topbar-search input:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        .topbar-search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 51, 153, 0.18);
+            flex-shrink: 0;
+        }
+
+        .profile-meta {
+            line-height: 1.25;
+        }
+
+        .profile-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .profile-role {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* Konten Dashboard */
+        .content-body {
+            padding: 22px 24px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 1380px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 4 Kartu Metrik Atas */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .kpi-card.featured {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .kpi-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.15;
+            margin-bottom: 4px;
+        }
+
+        .kpi-card.featured .kpi-num {
+            color: #ffffff;
+        }
+
+        .kpi-label {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .kpi-card.featured .kpi-label {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .kpi-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .kpi-card.featured .kpi-sub {
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        .kpi-icon {
+            font-size: 24px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .kpi-card.featured .kpi-icon {
+            color: #ffffff;
+        }
+
+        /* Grid Bawah */
+        .lower-grid {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .panel-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .btn-pill-action {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            padding: 7px 13px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .btn-pill-action:hover {
+            background: var(--primary-dark);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px;
+        }
+
+        thead th {
+            padding: 11px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            background: #fafbfd;
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            font-size: 12.5px;
+            color: var(--text);
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .motor-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .motor-thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .motor-thumb img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        .motor-name {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 12.5px;
+        }
+
+        .motor-spec {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .status-dot-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-dot.matic { background: #0284c7; }
+        .status-dot.sport { background: #e11d48; }
+        .status-dot.adventure { background: #d97706; }
+
+        .edit-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--primary);
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .edit-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .price-input {
+            width: 135px;
+            padding: 5px 8px;
+            border: 1.5px solid var(--primary);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .save-btn {
+            padding: 5px 9px;
+            border-radius: 6px;
+            border: none;
+            background: #16a34a;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            padding: 5px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #f1f5f9;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Kolom Kanan */
+        .right-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .highlight-list {
+            padding: 8px 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .highlight-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 12.5px;
+        }
+
+        .highlight-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .highlight-row span {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .highlight-row strong {
+            color: var(--text);
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .chart-body {
+            padding: 14px 18px 18px;
+        }
+
+        .chart-box {
+            position: relative;
+            width: 100%;
+            height: 215px;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 110;
+        }
+
+        @media (max-width: 1100px) {
+            .kpi-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .lower-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .menu-toggle {
+                display: inline-flex;
+            }
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .sidebar-backdrop.open {
+                display: block;
+            }
+            .profile-meta {
+                display: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .kpi-row {
+                grid-template-columns: 1fr;
+            }
+            .topbar {
+                padding: 10px 14px;
+            }
+            .content-body {
+                padding: 16px 14px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+    <div class="app-shell">
+        <!-- Sidebar Kiri dengan Menu Accordion -->
+        <aside class="sidebar" id="sidebar">
+            <div>
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-box">
+                        <img src="../BERANDA/IMG/Sibotor.png" alt="Sibotor Logo" onerror="this.src='./ICON WEB SUZUKI (22).png'">
+                    </div>
+                    <div class="sidebar-brand-title">Sibotor</div>
+                </div>
+
+                <!-- 1. Segmen Motor -->
+                <div class="sidebar-section">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion('panel-segmen', this)">
+                        <span>Segmen Motor</span>
+                        <span class="accordion-arrow">▾</span>
+                    </button>
+                    <div class="accordion-panel" id="panel-segmen">
+                        <div class="sidebar-nav">
+                            <button type="button" class="nav-item-btn active" data-slicer="category" data-value="all" onclick="selectCategorySlicer('all', this)">
+                                <span class="nav-item-left"><span>•</span><span>Semua Segmen</span></span>
+                                <span class="nav-count" id="count-all">0</span>
+                            </button>
+                            <button type="button" class="nav-item-btn" data-slicer="category" data-value="Matic" onclick="selectCategorySlicer('Matic', this)">
+                                <span class="nav-item-left"><span>•</span><span>Matic</span></span>
+                                <span class="nav-count" id="count-matic">0</span>
+                            </button>
+                            <button type="button" class="nav-item-btn" data-slicer="category" data-value="Sport" onclick="selectCategorySlicer('Sport', this)">
+                                <span class="nav-item-left"><span>•</span><span>Sport</span></span>
+                                <span class="nav-count" id="count-sport">0</span>
+                            </button>
+                            <button type="button" class="nav-item-btn" data-slicer="category" data-value="Adventure" onclick="selectCategorySlicer('Adventure', this)">
+                                <span class="nav-item-left"><span>•</span><span>Adventure</span></span>
+                                <span class="nav-count" id="count-adventure">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Rentang Harga -->
+                <div class="sidebar-section">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion('panel-harga', this)">
+                        <span>Rentang Harga</span>
+                        <span class="accordion-arrow">▾</span>
+                    </button>
+                    <div class="accordion-panel" id="panel-harga">
+                        <div class="sidebar-nav">
+                            <button type="button" class="nav-item-btn active" data-slicer="price" data-value="all" onclick="selectPriceSlicer('all', this)">
+                                <span class="nav-item-left"><span>•</span><span>Semua Harga</span></span>
+                            </button>
+                            <button type="button" class="nav-item-btn" data-slicer="price" data-value="under25" onclick="selectPriceSlicer('under25', this)">
+                                <span class="nav-item-left"><span>•</span><span>&lt; 25 Juta</span></span>
+                            </button>
+                            <button type="button" class="nav-item-btn" data-slicer="price" data-value="25to40" onclick="selectPriceSlicer('25to40', this)">
+                                <span class="nav-item-left"><span>•</span><span>25 - 40 Juta</span></span>
+                            </button>
+                            <button type="button" class="nav-item-btn" data-slicer="price" data-value="above40" onclick="selectPriceSlicer('above40', this)">
+                                <span class="nav-item-left"><span>•</span><span>&gt; 40 Juta</span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Kapasitas Mesin -->
+                <div class="sidebar-section">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion('panel-cc', this)">
+                        <span>Kapasitas Mesin</span>
+                        <span class="accordion-arrow">▾</span>
+                    </button>
+                    <div class="accordion-panel" id="panel-cc">
+                        <div class="sidebar-nav">
+                            <button type="button" class="nav-item-btn active" data-slicer="cc" data-value="all" onclick="selectCcSlicer('all', this)">
+                                <span class="nav-item-left"><span>•</span><span>Semua CC</span></span>
+                            </button>
+                            <button type="button" class="nav-item-btn" data-slicer="cc" data-value="entry" onclick="selectCcSlicer('entry', this)">
+                                <span class="nav-item-left"><span>•</span><span>110 - 125cc</span></span>
+                            </button>
+                            <button type="button" class="nav-item-btn" data-slicer="cc" data-value="mid" onclick="selectCcSlicer('mid', this)">
+                                <span class="nav-item-left"><span>•</span><span>150cc</span></span>
+                            </button>
+                            <button type="button" class="nav-item-btn" data-slicer="cc" data-value="high" onclick="selectCcSlicer('high', this)">
+                                <span class="nav-item-left"><span>•</span><span>250cc</span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Urutan Data -->
+                <div class="sidebar-section">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion('panel-urutan', this)">
+                        <span>Urutan Data</span>
+                        <span class="accordion-arrow">▾</span>
+                    </button>
+                    <div class="accordion-panel" id="panel-urutan">
+                        <select id="slicer-sort" class="sidebar-select" onchange="onSlicerChange()">
+                            <option value="default">Default (ID Motor)</option>
+                            <option value="price-asc">Harga: Termurah - Termahal</option>
+                            <option value="price-desc">Harga: Termahal - Termurah</option>
+                            <option value="name-asc">Nama Motor: A - Z</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="../BERANDA/index_beranda.html" class="btn-side">Web Utama</a>
+                <button type="button" class="btn-side" id="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Konten Utama -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                    <div class="topbar-title">Dashboard</div>
+                </div>
+
+                <div class="topbar-search">
+                    <span class="topbar-search-icon">🔍</span>
+                    <input
+                        type="text"
+                        id="slicer-search"
+                        placeholder="Cari motor, tipe, mesin..."
+                        oninput="onSlicerChange()"
+                    >
+                </div>
+
+                <div class="topbar-right">
+                    <div class="avatar-circle" id="admin-avatar">AD</div>
+                    <div class="profile-meta">
+                        <div class="profile-name" id="current-admin-name">Administrator</div>
+                        <div class="profile-role" id="slicer-result-count">0 Unit Terpilih</div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <!-- 4 Kartu Metrik Atas -->
+                <section class="kpi-row">
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-num" id="kpi-total-motor">-</div>
+                            <div class="kpi-label">Model Terpilih</div>
+                            <div class="kpi-sub" id="kpi-total-sub">Dari total motor aktif</div>
+                        </div>
+                        <div class="kpi-icon">🏍️</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-num" id="kpi-rata-harga">-</div>
+                            <div class="kpi-label">Rata-rata OTR</div>
+                            <div class="kpi-sub">Sesuai filter aktif</div>
+                        </div>
+                        <div class="kpi-icon">💰</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-num" id="kpi-rentang-harga">-</div>
+                            <div class="kpi-label">Rentang OTR</div>
+                            <div class="kpi-sub" id="kpi-rentang-detail">Min s/d Max</div>
+                        </div>
+                        <div class="kpi-icon">📊</div>
+                    </div>
+
+                    <div class="kpi-card featured">
+                        <div>
+                            <div class="kpi-num" id="kpi-total-varian">-</div>
+                            <div class="kpi-label">Pilihan Warna</div>
+                            <div class="kpi-sub">Varian warna katalog</div>
+                        </div>
+                        <div class="kpi-icon">🎨</div>
+                    </div>
+                </section>
+
+                <!-- Panel Bawah 2 Kolom -->
+                <section class="lower-grid">
+                    <!-- Kiri: Tabel Manajemen Harga -->
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div class="panel-title" id="judul-tabel">Daftar Manajemen Harga Motor</div>
+                            <button type="button" class="btn-pill-action" onclick="resetAllSlicers()">Reset Filter →</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Motor</th>
+                                        <th>Segmen</th>
+                                        <th>Harga OTR</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="motor-table-body">
+                                    <tr><td colspan="4" style="text-align: center; padding: 28px; color: #94a3b8;">Memuat data dari database backend...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Ringkasan & Grafik -->
+                    <div class="right-stack">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <div class="panel-title">Ringkasan Data</div>
+                                <span style="font-size: 11px; color: var(--muted);" id="active-category-text">Semua</span>
+                            </div>
+                            <div class="highlight-list">
+                                <div class="highlight-row">
+                                    <span>Harga Tertinggi</span>
+                                    <strong id="insight-termahal">Memuat...</strong>
+                                </div>
+                                <div class="highlight-row">
+                                    <span>Harga Terendah</span>
+                                    <strong id="insight-termurah">Memuat...</strong>
+                                </div>
+                                <div class="highlight-row">
+                                    <span>Kategori Terbanyak</span>
+                                    <strong id="insight-kategori">Memuat...</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <div class="panel-title">Komparasi Harga OTR</div>
+                            </div>
+                            <div class="chart-body">
+                                <div class="chart-box">
+                                    <canvas id="priceComparisonChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <div class="panel-title">Proporsi Segmen</div>
+                            </div>
+                            <div class="chart-body">
+                                <div class="chart-box">
+                                    <canvas id="categoryDistributionChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api/motors';
+        const tbody = document.getElementById('motor-table-body');
+
+        let allMotorsData = [];
+        let priceChartInstance = null;
+        let categoryChartInstance = null;
+
+        let activeSlicers = {
+            category: 'all',
+            price: 'all',
+            cc: 'all',
+            sort: 'default',
+            search: ''
+        };
+
+        const formatRp = (num) => new Intl.NumberFormat('id-ID', {
+            style: 'currency',
+            currency: 'IDR',
+            maximumFractionDigits: 0
+        }).format(num || 0);
+
+        function toggleAccordion(panelId, triggerBtn) {
+            const panel = document.getElementById(panelId);
+            if (!panel) return;
+            const isOpen = panel.classList.contains('open');
+            panel.classList.toggle('open', !isOpen);
+            if (triggerBtn) {
+                triggerBtn.setAttribute('aria-expanded', String(!isOpen));
+            }
+        }
+
+        function toggleSidebar(forceState) {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : !sidebar.classList.contains('open');
+            sidebar.classList.toggle('open', shouldOpen);
+            backdrop.classList.toggle('open', shouldOpen);
+        }
+
+        try {
+            const savedUser = sessionStorage.getItem('adminUser');
+            if (savedUser) {
+                const userObj = JSON.parse(savedUser);
+                const displayName = userObj.nama_lengkap || userObj.username;
+                if (displayName) {
+                    document.getElementById('current-admin-name').textContent = displayName;
+                    const initials = displayName.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+                    if (initials) document.getElementById('admin-avatar').textContent = initials;
+                }
+            }
+        } catch (e) {}
+
+        async function fetchMotors() {
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) throw new Error("Gagal terhubung ke API backend");
+                const data = await response.json();
+
+                allMotorsData = data.motors || [];
+                updateSlicerCounts(allMotorsData);
+                applySlicers();
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #ef4444; padding: 28px;">Gagal memuat data dari backend. Pastikan server aktif di http://localhost:5000.</td></tr>`;
+            }
+        }
+
+        function updateSlicerCounts(motors) {
+            const matic = motors.filter(m => (m.tipe || '').toLowerCase() === 'matic').length;
+            const sport = motors.filter(m => (m.tipe || '').toLowerCase() === 'sport').length;
+            const adv = motors.filter(m => (m.tipe || '').toLowerCase() === 'adventure').length;
+
+            document.getElementById('count-all').textContent = motors.length;
+            document.getElementById('count-matic').textContent = matic;
+            document.getElementById('count-sport').textContent = sport;
+            document.getElementById('count-adventure').textContent = adv;
+        }
+
+        function selectCategorySlicer(value, btn) {
+            activeSlicers.category = value;
+            document.querySelectorAll('[data-slicer="category"]').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('active-category-text').textContent = value === 'all' ? 'Semua' : value;
+            toggleSidebar(false);
+            applySlicers();
+        }
+
+        function selectPriceSlicer(value, btn) {
+            activeSlicers.price = value;
+            document.querySelectorAll('[data-slicer="price"]').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            toggleSidebar(false);
+            applySlicers();
+        }
+
+        function selectCcSlicer(value, btn) {
+            activeSlicers.cc = value;
+            document.querySelectorAll('[data-slicer="cc"]').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            toggleSidebar(false);
+            applySlicers();
+        }
+
+        function onSlicerChange() {
+            activeSlicers.search = document.getElementById('slicer-search').value.trim().toLowerCase();
+            activeSlicers.sort = document.getElementById('slicer-sort').value;
+            applySlicers();
+        }
+
+        function resetAllSlicers() {
+            activeSlicers = {
+                category: 'all',
+                price: 'all',
+                cc: 'all',
+                sort: 'default',
+                search: ''
+            };
+
+            document.getElementById('slicer-search').value = '';
+            document.getElementById('slicer-sort').value = 'default';
+            document.getElementById('active-category-text').textContent = 'Semua';
+
+            document.querySelectorAll('.nav-item-btn').forEach(b => {
+                if (b.getAttribute('data-value') === 'all') {
+                    b.classList.add('active');
+                } else {
+                    b.classList.remove('active');
+                }
+            });
+
+            toggleSidebar(false);
+            applySlicers();
+        }
+
+        function applySlicers() {
+            let filtered = [...allMotorsData];
+
+            if (activeSlicers.category !== 'all') {
+                filtered = filtered.filter(m => (m.tipe || '').toLowerCase() === activeSlicers.category.toLowerCase());
+            }
+
+            if (activeSlicers.price === 'under25') {
+                filtered = filtered.filter(m => parseInt(m.harga) < 25000000);
+            } else if (activeSlicers.price === '25to40') {
+                filtered = filtered.filter(m => parseInt(m.harga) >= 25000000 && parseInt(m.harga) <= 40000000);
+            } else if (activeSlicers.price === 'above40') {
+                filtered = filtered.filter(m => parseInt(m.harga) > 40000000);
+            }
+
+            if (activeSlicers.cc === 'entry') {
+                filtered = filtered.filter(m => (m.mesin || '').includes('110') || (m.mesin || '').includes('113') || (m.mesin || '').includes('125'));
+            } else if (activeSlicers.cc === 'mid') {
+                filtered = filtered.filter(m => (m.mesin || '').includes('150') || (m.mesin || '').includes('147'));
+            } else if (activeSlicers.cc === 'high') {
+                filtered = filtered.filter(m => (m.mesin || '').includes('250'));
+            }
+
+            if (activeSlicers.search) {
+                filtered = filtered.filter(m => {
+                    const name = (m.nama_motor || '').toLowerCase();
+                    const tipe = (m.tipe || '').toLowerCase();
+                    const mesin = (m.mesin || '').toLowerCase();
+                    return name.includes(activeSlicers.search) || tipe.includes(activeSlicers.search) || mesin.includes(activeSlicers.search);
+                });
+            }
+
+            if (activeSlicers.sort === 'price-asc') {
+                filtered.sort((a, b) => parseInt(a.harga) - parseInt(b.harga));
+            } else if (activeSlicers.sort === 'price-desc') {
+                filtered.sort((a, b) => parseInt(b.harga) - parseInt(a.harga));
+            } else if (activeSlicers.sort === 'name-asc') {
+                filtered.sort((a, b) => a.nama_motor.localeCompare(b.nama_motor));
+            } else {
+                filtered.sort((a, b) => a.id - b.id);
+            }
+
+            document.getElementById('slicer-result-count').textContent = `${filtered.length} Unit Terpilih`;
+            updateKPIsAndInsights(filtered);
+            renderCharts(filtered);
+            renderTable(filtered);
+        }
+
+        function updateKPIsAndInsights(slicedMotors) {
+            const total = slicedMotors.length;
+
+            if (total === 0) {
+                document.getElementById('kpi-total-motor').textContent = '0';
+                document.getElementById('kpi-total-sub').textContent = '0 dari ' + allMotorsData.length + ' motor';
+                document.getElementById('kpi-rata-harga').textContent = 'Rp 0';
+                document.getElementById('kpi-rentang-harga').textContent = 'Rp 0';
+                document.getElementById('kpi-rentang-detail').textContent = 'Tidak ada motor';
+                document.getElementById('kpi-total-varian').textContent = '0';
+                document.getElementById('insight-termahal').textContent = '-';
+                document.getElementById('insight-termurah').textContent = '-';
+                document.getElementById('insight-kategori').textContent = '-';
+                return;
+            }
+
+            const prices = slicedMotors.map(m => parseInt(m.harga) || 0).filter(p => p > 0);
+            const minPrice = Math.min(...prices);
+            const maxPrice = Math.max(...prices);
+            const avgPrice = prices.reduce((a, b) => a + b, 0) / total;
+
+            let totalVariantsCount = 0;
+            slicedMotors.forEach(m => {
+                if (m.variants && Array.isArray(m.variants)) {
+                    totalVariantsCount += m.variants.length;
+                } else if (m.pilihan_warna) {
+                    totalVariantsCount += m.pilihan_warna.split(',').length;
+                }
+            });
+
+            document.getElementById('kpi-total-motor').textContent = total;
+            document.getElementById('kpi-total-sub').textContent = `${total} dari ${allMotorsData.length} motor`;
+            document.getElementById('kpi-rata-harga').textContent = `${Math.round(avgPrice / 1000000)}Jt`;
+            document.getElementById('kpi-rentang-harga').textContent = `${(minPrice / 1000000).toFixed(1)}-${(maxPrice / 1000000).toFixed(1)}Jt`;
+            document.getElementById('kpi-rentang-detail').textContent = `${formatRp(minPrice)} - ${formatRp(maxPrice)}`;
+            document.getElementById('kpi-total-varian').textContent = `${totalVariantsCount}`;
+
+            const motorTermahal = slicedMotors.find(m => parseInt(m.harga) === maxPrice);
+            const motorTermurah = slicedMotors.find(m => parseInt(m.harga) === minPrice);
+
+            if (motorTermahal) {
+                document.getElementById('insight-termahal').textContent = `${motorTermahal.nama_motor} (${formatRp(motorTermahal.harga)})`;
+            }
+            if (motorTermurah) {
+                document.getElementById('insight-termurah').textContent = `${motorTermurah.nama_motor} (${formatRp(motorTermurah.harga)})`;
+            }
+
+            const maticCount = slicedMotors.filter(m => (m.tipe || '').toLowerCase() === 'matic').length;
+            const sportCount = slicedMotors.filter(m => (m.tipe || '').toLowerCase() === 'sport').length;
+            const advCount = slicedMotors.filter(m => (m.tipe || '').toLowerCase() === 'adventure').length;
+
+            let dominantCategory = "Matic";
+            if (sportCount > maticCount && sportCount > advCount) dominantCategory = "Sport";
+            else if (advCount > maticCount && advCount > sportCount) dominantCategory = "Adventure";
+            document.getElementById('insight-kategori').textContent = `${dominantCategory} (${Math.max(maticCount, sportCount, advCount)} Unit)`;
+        }
+
+        function renderCharts(motors) {
+            const priceCanvas = document.getElementById('priceComparisonChart');
+            if (!priceCanvas) return;
+            const priceCtx = priceCanvas.getContext('2d');
+
+            if (priceChartInstance) priceChartInstance.destroy();
+
+            if (motors.length === 0) {
+                priceChartInstance = new Chart(priceCtx, {
+                    type: 'bar',
+                    data: { labels: ['Tidak Ada Data'], datasets: [{ data: [0] }] },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            } else {
+                const labels = motors.map(m => m.nama_motor.replace('Suzuki ', ''));
+                const pricesInMillion = motors.map(m => (parseInt(m.harga) / 1000000).toFixed(2));
+
+                priceChartInstance = new Chart(priceCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Harga OTR (Juta Rp)',
+                            data: pricesInMillion,
+                            backgroundColor: motors.map(m => {
+                                const tipe = (m.tipe || '').toLowerCase();
+                                if (tipe === 'sport') return '#e11d48';
+                                if (tipe === 'adventure') return '#d97706';
+                                return '#003399';
+                            }),
+                            borderRadius: 5
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `Harga OTR: ${formatRp(motors[context.dataIndex].harga)}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                        }
+                    }
+                });
+            }
+
+            const categoryCanvas = document.getElementById('categoryDistributionChart');
+            if (!categoryCanvas) return;
+            const categoryCtx = categoryCanvas.getContext('2d');
+
+            if (categoryChartInstance) categoryChartInstance.destroy();
+
+            const maticCount = motors.filter(m => (m.tipe || '').toLowerCase() === 'matic').length;
+            const sportCount = motors.filter(m => (m.tipe || '').toLowerCase() === 'sport').length;
+            const advCount = motors.filter(m => (m.tipe || '').toLowerCase() === 'adventure').length;
+
+            categoryChartInstance = new Chart(categoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Matic', 'Sport', 'Adventure'],
+                    datasets: [{
+                        data: [maticCount, sportCount, advCount],
+                        backgroundColor: ['#0284c7', '#e11d48', '#d97706'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 10, font: { size: 11 } }
+                        }
+                    },
+                    cutout: '64%'
+                }
+            });
+        }
+
+        function renderTable(motors) {
+            tbody.innerHTML = '';
+
+            if (!motors || motors.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 28px; color: #94a3b8;">Tidak ada motor yang cocok dengan filter.</td></tr>`;
+                document.getElementById('judul-tabel').textContent = `Daftar Motor (0 Unit)`;
+                return;
+            }
+
+            motors.forEach(motor => {
+                const tr = document.createElement('tr');
+                tr.setAttribute('data-id', motor.id);
+                const tipeLower = (motor.tipe || '').toLowerCase();
+
+                tr.innerHTML = `
+                    <td>
+                        <div class="motor-cell">
+                            <div class="motor-thumb">
+                                <img src="../KATALOG/source/${motor.gambar_motor || 'Burgman.png'}" alt="${motor.nama_motor}" onerror="this.src='./${motor.gambar_motor || 'Burgman.png'}'">
+                            </div>
+                            <div>
+                                <div class="motor-name">${motor.nama_motor}</div>
+                                <div class="motor-spec">${motor.mesin || '-'} • ${motor.transmisi || '-'}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status-dot-wrap">
+                            <i class="status-dot ${tipeLower}"></i>
+                            <span>${motor.tipe || 'General'}</span>
+                        </span>
+                    </td>
+                    <td><strong>${formatRp(motor.harga)}</strong></td>
+                    <td>
+                        <button type="button" class="edit-btn" onclick="switchToEditMode(this, ${motor.id}, ${motor.harga})">
+                            Edit
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('judul-tabel').textContent = `Daftar Motor (${motors.length}/${allMotorsData.length})`;
+        }
+
+        function switchToEditMode(button, id, currentHarga) {
+            const tr = button.closest('tr');
+            const motor = allMotorsData.find(m => m.id == id);
+            if (!motor) return;
+
+            const tipeLower = (motor.tipe || '').toLowerCase();
+
+            tr.innerHTML = `
+                <td>
+                    <div class="motor-cell">
+                        <div class="motor-thumb">
+                            <img src="../KATALOG/source/${motor.gambar_motor || 'Burgman.png'}" alt="${motor.nama_motor}" onerror="this.src='./${motor.gambar_motor || 'Burgman.png'}'">
+                        </div>
+                        <div>
+                            <div class="motor-name">${motor.nama_motor}</div>
+                            <div class="motor-spec">ID: ${id}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <span class="status-dot-wrap">
+                        <i class="status-dot ${tipeLower}"></i>
+                        <span>${motor.tipe}</span>
+                    </span>
+                </td>
+                <td>
+                    <input type="number" class="price-input harga-otr" value="${currentHarga}">
+                </td>
+                <td>
+                    <div class="action-buttons">
+                        <button type="button" class="save-btn" onclick="saveData(${id}, this)">Simpan</button>
+                        <button type="button" class="cancel-btn" onclick="applySlicers()">Batal</button>
+                    </div>
+                </td>
+            `;
+        }
+
+        async function saveData(id, button) {
+            const tr = button.closest('tr');
+            const harga = tr.querySelector('.harga-otr').value;
+
+            if (!harga || parseInt(harga) <= 0) {
+                alert('Silakan masukkan harga yang valid!');
+                return;
+            }
+
+            try {
+                button.disabled = true;
+                button.innerText = 'Menyimpan...';
+
+                const response = await fetch(`http://localhost:5000/api/motors/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ harga: parseInt(harga) })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    alert('Harga sukses diperbarui!');
+                    fetchMotors();
+                } else {
+                    alert('Gagal memperbarui data: ' + (result.message || result.error));
+                    fetchMotors();
+                }
+            } catch (error) {
+                console.error('Error updating data:', error);
+                alert('Terjadi kesalahan koneksi ke server backend.');
+                fetchMotors();
+            }
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                sessionStorage.removeItem('adminUser');
+                window.location.href = '../ADMIN/index Admin.html';
+            }
+        });
+
+        fetchMotors();
+    </script>
+</body>
+</html>
