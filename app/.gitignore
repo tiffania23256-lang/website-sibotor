@@ -7,3 +7,4 @@ node_modules/
 Thumbs.db
 vendor/
 db_suzuki.sql
+server_backup.js

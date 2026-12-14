@@ -979,7 +979,7 @@
     </div>
 
     <script>
-        const API_URL = 'http://localhost:5000/api/motors';
+        const API_URL = '/api/motors';
         const tbody = document.getElementById('motor-table-body');
 
         let allMotorsData = [];
@@ -1042,7 +1042,7 @@
                 applySlicers();
             } catch (error) {
                 console.error('Error fetching data:', error);
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #ef4444; padding: 28px;">Gagal memuat data dari backend. Pastikan server aktif di http://localhost:5000.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #ef4444; padding: 28px;">Gagal memuat data dari backend. Pastikan server aktif di .</td></tr>`;
             }
         }
 
@@ -1402,7 +1402,7 @@
                 button.disabled = true;
                 button.innerText = 'Menyimpan...';
 
-                const response = await fetch(`http://localhost:5000/api/motors/${id}`, {
+                const response = await fetch(`/api/motors/${id}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ harga: parseInt(harga) })

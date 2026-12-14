@@ -688,7 +688,7 @@
 
     async function loadDataMotor() {
       try {
-        const response = await fetch('http://localhost:5000/api/motors');
+        const response = await fetch('/api/motors');
         if (!response.ok) throw new Error("Gagal mengambil data dari database server");
 
         const resData = await response.json();

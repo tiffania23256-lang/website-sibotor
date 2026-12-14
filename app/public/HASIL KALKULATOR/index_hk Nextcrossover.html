@@ -19,7 +19,10 @@
         min-height: 100vh;
         background: linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
       }
-      body, button, input, select {
+      body,
+      button,
+      input,
+      select {
         font: inherit;
       }
       .page-wrap {
@@ -37,6 +40,9 @@
         overflow: hidden;
         position: relative;
       }
+
+
+      /* Tombol Close X - Tanpa lingkaran */
       .close-btn {
         position: absolute;
         top: 20px;
@@ -56,6 +62,8 @@
         color: #ef4444;
         transform: scale(1.1);
       }
+
+
       .panel__header {
         padding: 32px 32px 24px;
       }
@@ -194,7 +202,8 @@
         color: #334155;
         font-weight: 600;
       }
-      .form-group input, .form-group select {
+      .form-group input,
+      .form-group select {
         width: 100%;
         min-height: 52px;
         border-radius: 16px;
@@ -204,11 +213,15 @@
         color: #0f172a;
         font-size: 1rem;
       }
-      .form-group input:focus, .form-group select:focus {
+      .form-group input:focus,
+      .form-group select:focus {
         outline: none;
         border-color: #0f3d91;
         box-shadow: 0 0 0 4px rgba(15, 61, 145, 0.12);
       }
+
+
+      /* Button Tenor */
       .tenor-buttons {
         display: flex;
         gap: 12px;
@@ -307,12 +320,12 @@
         
 
         <button class="close-btn" onclick="closePage()" aria-label="Tutup">
-          &times;
+          ×
         </button>
 
 
         <header class="panel__header">
-          <h1 class="panel__title">Suzuki Burgman Street 125Ex</h1>
+          <h1 class="panel__title">Suzuki Nex Crossover</h1>
           <p class="panel__subtitle">Detail lengkap spesifikasi dan simulasi kredit motor</p>
         </header>
 
@@ -364,7 +377,7 @@
               <form class="form-grid" action="#" novalidate>
                 <div class="form-group">
                   <label for="hargaMotor">Harga Motor</label>
-                  <input id="hargaMotor" name="hargaMotor" type="text" value="Memuat harga..." readonly />
+                  <input id="hargaMotor" name="hargaMotor" type="text" value="Rp 22.720.000" readonly />
                 </div>
 
 
@@ -425,12 +438,15 @@
     <script>
       const tenorButtons = document.querySelectorAll('.tenor-btn');
       const tenorInput = document.getElementById('tenor');
+
+
       const dpSelect = document.getElementById('dp');
       const resultCard = document.getElementById('resultCard');
       const monthlyPayment = document.getElementById('monthlyPayment');
       const resultNote = document.getElementById('resultNote');
 
 
+      // FORMAT RUPIAH
       function formatRupiah(value) {
         return "Rp " + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       }
@@ -442,94 +458,60 @@
         let monthly = 0;
 
 
-        // DP 3.000.000
-        if (dpValue == 3000000 && tenorValue == 12) { monthly = 2854000; }
-        else if (dpValue == 3000000 && tenorValue == 24) { monthly = 1560000; }
-        else if (dpValue == 3000000 && tenorValue == 36) { monthly = 1186000; }
-        
-
-        // DP 3.500.000
-        else if (dpValue == 3500000 && tenorValue == 12) { monthly = 2800000; }
-        else if (dpValue == 3500000 && tenorValue == 24) { monthly = 1531000; }
-        else if (dpValue == 3500000 && tenorValue == 36) { monthly = 1164000; }
-        
-
-        // DP 4.000.000
-        else if (dpValue == 4000000 && tenorValue == 12) { monthly = 2746000; }
-        else if (dpValue == 4000000 && tenorValue == 24) { monthly = 1501000; }
-        else if (dpValue == 4000000 && tenorValue == 36) { monthly = 1141000; }
-        
-
-        // DP 4.500.000
-        else if (dpValue == 4500000 && tenorValue == 12) { monthly = 2692000; }
-        else if (dpValue == 4500000 && tenorValue == 24) { monthly = 1471000; }
-        else if (dpValue == 4500000 && tenorValue == 36) { monthly = 1119000; }
-
-
-        // DP 5.000.000
-        else if (dpValue == 5000000 && tenorValue == 12) { monthly = 2638000; }
-        else if (dpValue == 5000000 && tenorValue == 24) { monthly = 1442000; }
-        else if (dpValue == 5000000 && tenorValue == 36) { monthly = 1096000; }
-
-
-        // DP 5.500.000
-        else if (dpValue == 5500000 && tenorValue == 12) { monthly = 2585000; }
-        else if (dpValue == 5500000 && tenorValue == 24) { monthly = 1412000; }
-        else if (dpValue == 5500000 && tenorValue == 36) { monthly = 1074000; }
-
-
-        // DP 6.000.000
-        else if (dpValue == 6000000 && tenorValue == 12) { monthly = 2531000; }
-        else if (dpValue == 6000000 && tenorValue == 24) { monthly = 1407000; }
-        else if (dpValue == 6000000 && tenorValue == 36) { monthly = 1052000; }
-
-
-        // DP 6.500.000
-        else if (dpValue == 6500000 && tenorValue == 12) { monthly = 2477000; }
-        else if (dpValue == 6500000 && tenorValue == 24) { monthly = 1377000; }
-        else if (dpValue == 6500000 && tenorValue == 36) { monthly = 988000; }
-
-
-        // DP 7.000.000
-        else if (dpValue == 7000000 && tenorValue == 12) { monthly = 2423000; }
-        else if (dpValue == 7000000 && tenorValue == 24) { monthly = 1347000; }
-        else if (dpValue == 7000000 && tenorValue == 36) { monthly = 966000; }
-
-
-        // DP 7.500.000
-        else if (dpValue == 7500000 && tenorValue == 12) { monthly = 2369000; }
-        else if (dpValue == 7500000 && tenorValue == 24) { monthly = 1318000; }
-        else if (dpValue == 7500000 && tenorValue == 36) { monthly = 943000; }
-
-
-        // DP 8.000.000
-        else if (dpValue == 8000000 && tenorValue == 12) { monthly = 2316000; }
-        else if (dpValue == 8000000 && tenorValue == 24) { monthly = 1288000; }
-        else if (dpValue == 8000000 && tenorValue == 36) { monthly = 921000; }
-
-
-        // DP 8.500.000
-        else if (dpValue == 8500000 && tenorValue == 12) { monthly = 2262000; }
-        else if (dpValue == 8500000 && tenorValue == 24) { monthly = 1259000; }
-        else if (dpValue == 8500000 && tenorValue == 36) { monthly = 899000; }
-
-
-        // DP 9.000.000
-        else if (dpValue == 9000000 && tenorValue == 12) { monthly = 2208000; }
-        else if (dpValue == 9000000 && tenorValue == 24) { monthly = 1229000; }
-        else if (dpValue == 9000000 && tenorValue == 36) { monthly = 876000; }
-
-
-        // DP 9.500.000
-        else if (dpValue == 9500000 && tenorValue == 12) { monthly = 2154000; }
-        else if (dpValue == 9500000 && tenorValue == 24) { monthly = 1199000; }
-        else if (dpValue == 9500000 && tenorValue == 36) { monthly = 895000; }
-
-
-        // DP 10.000.000
-        else if (dpValue == 10000000 && tenorValue == 12) { monthly = 2101000; }
-        else if (dpValue == 10000000 && tenorValue == 24) { monthly = 1170000; }
-        else if (dpValue == 10000000 && tenorValue == 36) { monthly = 872000; }
+        // ================== TENOR 1 TAHUN (12 BULAN) ==================
+        if (tenorValue == 12) {
+          if (dpValue == 3000000) monthly = 2242000;
+          else if (dpValue == 3500000) monthly = 2188000;
+          else if (dpValue == 4000000) monthly = 2135000;
+          else if (dpValue == 4500000) monthly = 2081000;
+          else if (dpValue == 5000000) monthly = 2018000;
+          else if (dpValue == 5500000) monthly = 1973000;
+          else if (dpValue == 6000000) monthly = 1920000;
+          else if (dpValue == 6500000) monthly = 1866000;
+          else if (dpValue == 7000000) monthly = 1812000;
+          else if (dpValue == 7500000) monthly = 1758000;
+          else if (dpValue == 8000000) monthly = 1704000;
+          else if (dpValue == 8500000) monthly = 1651000;
+          else if (dpValue == 9000000) monthly = 1597000;
+          else if (dpValue == 9500000) monthly = 1543000;
+          else if (dpValue == 10000000) monthly = 1489000;
+        }
+        // ================== TENOR 2 TAHUN (24 BULAN) ==================
+        else if (tenorValue == 24) {
+          if (dpValue == 3000000) monthly = 1245000;
+          else if (dpValue == 3500000) monthly = 1216000;
+          else if (dpValue == 4000000) monthly = 1186000;
+          else if (dpValue == 4500000) monthly = 1156000;
+          else if (dpValue == 5000000) monthly = 1127000;
+          else if (dpValue == 5500000) monthly = 1097000;
+          else if (dpValue == 6000000) monthly = 1067000;
+          else if (dpValue == 6500000) monthly = 1038000;
+          else if (dpValue == 7000000) monthly = 1008000;
+          else if (dpValue == 7500000) monthly = 979000;
+          else if (dpValue == 8000000) monthly = 949000;
+          else if (dpValue == 8500000) monthly = 919000;
+          else if (dpValue == 9000000) monthly = 890000;
+          else if (dpValue == 9500000) monthly = 860000;
+          else if (dpValue == 10000000) monthly = 830000;
+        }
+        // ================== TENOR 3 TAHUN (36 BULAN) ==================
+        else if (tenorValue == 36) {
+          if (dpValue == 3000000) monthly = 928000;
+          else if (dpValue == 3500000) monthly = 905000;
+          else if (dpValue == 4000000) monthly = 883000;
+          else if (dpValue == 4500000) monthly = 860000;
+          else if (dpValue == 5000000) monthly = 838000;
+          else if (dpValue == 5500000) monthly = 816000;
+          else if (dpValue == 6000000) monthly = 797000;
+          else if (dpValue == 6500000) monthly = 775000;
+          else if (dpValue == 7000000) monthly = 752000;
+          else if (dpValue == 7500000) monthly = 730000;
+          else if (dpValue == 8000000) monthly = 707000;
+          else if (dpValue == 8500000) monthly = 685000;
+          else if (dpValue == 9000000) monthly = 663000;
+          else if (dpValue == 9500000) monthly = 659000;
+          else if (dpValue == 10000000) monthly = 636000;
+        }
 
 
         // TAMPIL HASIL
@@ -569,10 +551,12 @@ if (monthly > 0) {
       }
 
 
-      // LISTENER BUTTON TENOR
+      // BUTTON TENOR
       tenorButtons.forEach(button => {
         button.addEventListener("click", () => {
-          tenorButtons.forEach(btn => btn.classList.remove("active"));
+          tenorButtons.forEach(btn => {
+            btn.classList.remove("active");
+          });
           button.classList.add("active");
           tenorInput.value = button.dataset.tenor;
           updateInstallment();
@@ -580,29 +564,34 @@ if (monthly > 0) {
       });
 
 
-      // LISTENER PERUBAHAN INPUT
+      // DP CHANGE
       dpSelect.addEventListener("change", updateInstallment);
 
 
-      // FUNGSI NAVIGASI
+      // CLOSE BUTTON
       function closePage() {
         if (confirm("Apakah Anda yakin ingin kembali ke spesifikasi motor?")) {
-          window.location.href = "../SPESIFIKASI/index_burgman125ex.html";
+          window.location.href = "../SPESIFIKASI/index_nexcrossover.html";
         }
       }
+
+
       function goToDetailMotor() {
         document.querySelector('.tab:nth-child(1)').classList.add('tab--active');
         document.querySelector('.tab:nth-child(2)').classList.remove('tab--active');
-        setTimeout(() => { window.location.href = "../SPESIFIKASI/index_burgman125ex.html"; }, 100);
+        setTimeout(() => {
+          window.location.href = "../SPESIFIKASI/index_nexcrossover.html";
+        }, 100);
       }
+
+
       function stayInKalkulator() {
         document.querySelector('.tab:nth-child(1)').classList.remove('tab--active');
         document.querySelector('.tab:nth-child(2)').classList.add('tab--active');
       }
 
 
-      // ========================================================
-// 1. AMBIL PARAMETER URL (ID MOTOR & ASAL HALAMAN)
+      // 1. AMBIL PARAMETER URL (ID MOTOR & ASAL HALAMAN)
 // ========================================================
 const urlParams = new URLSearchParams(window.location.search);
 const motorId = urlParams.get('id');
@@ -617,7 +606,7 @@ function formatRupiahKalkulator(value) {
 // 2. FETCH HARGA DARI DATABASE (HANYA MENGGANTI HARGA MOTOR)
 // ========================================================
 if (motorId) {
-  fetch(`http://localhost:5000/api/motors`)
+  fetch(`/api/motors`)
     .then(res => res.json())
     .then(data => {
       // Mencari data motor berdasarkan ID yang dikirim
@@ -653,7 +642,8 @@ function closePage() {
 // Jika tab "Detail Motor" diklik, arahkan ke fungsi yang sama
 function goToDetailMotor() {
   window.location.href = `../KATALOG/detail_motor.html?id=${motorId}&from=${asalHalaman}`;
-}
+
+      };
     </script>
   </body>
 </html>

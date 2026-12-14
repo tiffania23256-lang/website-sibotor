@@ -598,7 +598,7 @@ function formatRupiahKalkulator(value) {
 // 2. FETCH HARGA DARI DATABASE (HANYA MENGGANTI HARGA MOTOR)
 // ========================================================
 if (motorId) {
-  fetch(`http://localhost:5000/api/motors`)
+  fetch(`/api/motors`)
     .then(res => res.json())
     .then(data => {
       // Mencari data motor berdasarkan ID yang dikirim

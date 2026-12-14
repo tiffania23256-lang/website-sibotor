@@ -325,7 +325,7 @@
 
 
         <header class="panel__header">
-          <h1 class="panel__title">Suzuki GSX-S150</h1>
+          <h1 class="panel__title">Suzuki Address FI</h1>
           <p class="panel__subtitle">Detail lengkap spesifikasi dan simulasi kredit motor</p>
         </header>
 
@@ -377,7 +377,7 @@
               <form class="form-grid" action="#" novalidate>
                 <div class="form-group">
                   <label for="hargaMotor">Harga Motor</label>
-                  <input id="hargaMotor" name="hargaMotor" type="text" value="Rp 34.050.000" readonly />
+                  <input id="hargaMotor" name="hargaMotor" type="text" value="Rp 22.800.000" readonly />
                 </div>
 
 
@@ -385,6 +385,7 @@
                   <label for="dp">Down Payment (DP)</label>
                   <select id="dp" name="dp">
                     <option value="" disabled selected>Pilih DP</option>
+                    <option value="3000000">Rp 3.000.000</option>
                     <option value="3500000">Rp 3.500.000</option>
                     <option value="4000000">Rp 4.000.000</option>
                     <option value="4500000">Rp 4.500.000</option>
@@ -457,60 +458,99 @@
         let monthly = 0;
 
 
-        // ================== TENOR 1 TAHUN (12 BULAN) ==================
-        if (tenorValue == 12) {
-          if (dpValue == 3500000) monthly = 3419000;
-          else if (dpValue == 4000000) monthly = 3365000;
-          else if (dpValue == 4500000) monthly = 3311000;
-          else if (dpValue == 5000000) monthly = 3257000;
-          else if (dpValue == 5500000) monthly = 3204000;
-          else if (dpValue == 6000000) monthly = 3150000;
-          else if (dpValue == 6500000) monthly = 3096000;
-          else if (dpValue == 7000000) monthly = 3042000;
-          else if (dpValue == 7500000) monthly = 2988000;
-          else if (dpValue == 8000000) monthly = 2935000;
-          else if (dpValue == 8500000) monthly = 2881000;
-          else if (dpValue == 9000000) monthly = 2827000;
-          else if (dpValue == 9500000) monthly = 2773000;
-          else if (dpValue == 10000000) monthly = 2719000;
+        // DP 3.000.000
+        if (dpValue == 3000000) {
+          if (tenorValue == 12) monthly = 2251000;
+          else if (tenorValue == 24) monthly = 1250000;
+          else if (tenorValue == 36) monthly = 931000;
         }
-        // ================== TENOR 2 TAHUN (24 BULAN) ==================
-        else if (tenorValue == 24) {
-          if (dpValue == 3500000) monthly = 2252000;
-          else if (dpValue == 4000000) monthly = 1839000;
-          else if (dpValue == 4500000) monthly = 1809000;
-          else if (dpValue == 5000000) monthly = 1780000;
-          else if (dpValue == 5500000) monthly = 1750000;
-          else if (dpValue == 6000000) monthly = 1720000;
-          else if (dpValue == 6500000) monthly = 1696000;
-          else if (dpValue == 7000000) monthly = 1667000;
-          else if (dpValue == 7500000) monthly = 1637000;
-          else if (dpValue == 8000000) monthly = 1608000;
-          else if (dpValue == 8500000) monthly = 1578000;
-          else if (dpValue == 9000000) monthly = 1548000;
-          else if (dpValue == 9500000) monthly = 1519000;
-          else if (dpValue == 10000000) monthly = 1489000;
+        // DP 3.500.000
+        else if (dpValue == 3500000) {
+          if (tenorValue == 12) monthly = 2197000;
+          else if (tenorValue == 24) monthly = 1220000;
+          else if (tenorValue == 36) monthly = 909000;
         }
-        // ================== TENOR 3 TAHUN (36 BULAN) ==================
-        else if (tenorValue == 36) {
-          if (dpValue == 3500000) monthly = 1452000;
-          else if (dpValue == 4000000) monthly = 1403000;
-          else if (dpValue == 4500000) monthly = 1381000;
-          else if (dpValue == 5000000) monthly = 1358000;
-          else if (dpValue == 5500000) monthly = 1336000;
-          else if (dpValue == 6000000) monthly = 1313000;
-          else if (dpValue == 6500000) monthly = 1291000;
-          else if (dpValue == 7000000) monthly = 1268000;
-          else if (dpValue == 7500000) monthly = 1246000;
-          else if (dpValue == 8000000) monthly = 1224000;
-          else if (dpValue == 8500000) monthly = 1201000;
-          else if (dpValue == 9000000) monthly = 1179000;
-          else if (dpValue == 9500000) monthly = 1156000;
-          else if (dpValue == 10000000) monthly = 1134000;
+        // DP 4.000.000
+        else if (dpValue == 4000000) {
+          if (tenorValue == 12) monthly = 2143000;
+          else if (tenorValue == 24) monthly = 1191000;
+          else if (tenorValue == 36) monthly = 886000;
+        }
+        // DP 4.500.000
+        else if (dpValue == 4500000) {
+          if (tenorValue == 12) monthly = 2090000;
+          else if (tenorValue == 24) monthly = 1161000;
+          else if (tenorValue == 36) monthly = 864000;
+        }
+        // DP 5.000.000
+        else if (dpValue == 5000000) {
+          if (tenorValue == 12) monthly = 2036000;
+          else if (tenorValue == 24) monthly = 1131000;
+          else if (tenorValue == 36) monthly = 842000;
+        }
+        // DP 5.500.000
+        else if (dpValue == 5500000) {
+          if (tenorValue == 12) monthly = 1982000;
+          else if (tenorValue == 24) monthly = 1102000;
+          else if (tenorValue == 36) monthly = 823000;
+        }
+        // DP 6.000.000
+        else if (dpValue == 6000000) {
+          if (tenorValue == 12) monthly = 1928000;
+          else if (tenorValue == 24) monthly = 1072000;
+          else if (tenorValue == 36) monthly = 801000;
+        }
+        // DP 6.500.000
+        else if (dpValue == 6500000) {
+          if (tenorValue == 12) monthly = 1874000;
+          else if (tenorValue == 24) monthly = 1043000;
+          else if (tenorValue == 36) monthly = 778000;
+        }
+        // DP 7.000.000
+        else if (dpValue == 7000000) {
+          if (tenorValue == 12) monthly = 1821000;
+          else if (tenorValue == 24) monthly = 1013000;
+          else if (tenorValue == 36) monthly = 756000;
+        }
+        // DP 7.500.000
+        else if (dpValue == 7500000) {
+          if (tenorValue == 12) monthly = 1767000;
+          else if (tenorValue == 24) monthly = 983000;
+          else if (tenorValue == 36) monthly = 733000;
+        }
+        // DP 8.000.000
+        else if (dpValue == 8000000) {
+          if (tenorValue == 12) monthly = 1713000;
+          else if (tenorValue == 24) monthly = 954000;
+          else if (tenorValue == 36) monthly = 711000;
+        }
+        // DP 8.500.000
+        else if (dpValue == 8500000) {
+          if (tenorValue == 12) monthly = 1659000;
+          else if (tenorValue == 24) monthly = 924000;
+          else if (tenorValue == 36) monthly = 689000;
+        }
+        // DP 9.000.000
+        else if (dpValue == 9000000) {
+          if (tenorValue == 12) monthly = 1605000;
+          else if (tenorValue == 24) monthly = 895000;
+          else if (tenorValue == 36) monthly = 685000;
+        }
+        // DP 9.500.000
+        else if (dpValue == 9500000) {
+          if (tenorValue == 12) monthly = 1552000;
+          else if (tenorValue == 24) monthly = 865000;
+          else if (tenorValue == 36) monthly = 662000;
+        }
+        // DP 10.000.000
+        else if (dpValue == 10000000) {
+          if (tenorValue == 12) monthly = 1498000;
+          else if (tenorValue == 24) monthly = 835000;
+          else if (tenorValue == 36) monthly = 640000;
         }
 
 
-        // TAMPIL HASIL
+       // TAMPIL HASIL
 if (monthly > 0) {
   monthlyPayment.innerHTML = formatRupiah(monthly);
 
@@ -567,7 +607,7 @@ if (monthly > 0) {
       // CLOSE BUTTON
       function closePage() {
         if (confirm("Apakah Anda yakin ingin kembali ke spesifikasi motor?")) {
-          window.location.href = "../SPESIFIKASI/index_gsxs150.html";
+          window.location.href = "../SPESIFIKASI/index_addressfi.html";
         }
       }
 
@@ -576,7 +616,7 @@ if (monthly > 0) {
         document.querySelector('.tab:nth-child(1)').classList.add('tab--active');
         document.querySelector('.tab:nth-child(2)').classList.remove('tab--active');
         setTimeout(() => {
-          window.location.href = "../SPESIFIKASI/index_gsxs150.html";
+          window.location.href = "../SPESIFIKASI/index_addressfi.html";
         }, 100);
       }
 
@@ -602,7 +642,7 @@ function formatRupiahKalkulator(value) {
 // 2. FETCH HARGA DARI DATABASE (HANYA MENGGANTI HARGA MOTOR)
 // ========================================================
 if (motorId) {
-  fetch(`http://localhost:5000/api/motors`)
+  fetch(`/api/motors`)
     .then(res => res.json())
     .then(data => {
       // Mencari data motor berdasarkan ID yang dikirim
@@ -638,8 +678,7 @@ function closePage() {
 // Jika tab "Detail Motor" diklik, arahkan ke fungsi yang sama
 function goToDetailMotor() {
   window.location.href = `../KATALOG/detail_motor.html?id=${motorId}&from=${asalHalaman}`;
-
-      };
+}
     </script>
   </body>
 </html>

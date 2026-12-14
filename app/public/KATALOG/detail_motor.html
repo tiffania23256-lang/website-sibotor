@@ -341,7 +341,7 @@ function bukaKalkulator() {
     const formatRupiah = (angka) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
 
     if (motorId) {
-      fetch(`http://localhost:5000/api/motors`)
+      fetch(`/api/motors`)
         .then(res => res.json())
         .then(data => {
           const motor = data.motors.find(m => m.id == motorId);

@@ -41,7 +41,6 @@
         position: relative;
       }
 
-
       /* Tombol Close X - Tanpa lingkaran */
       .close-btn {
         position: absolute;
@@ -62,7 +61,6 @@
         color: #ef4444;
         transform: scale(1.1);
       }
-
 
       .panel__header {
         padding: 32px 32px 24px;
@@ -220,7 +218,6 @@
         box-shadow: 0 0 0 4px rgba(15, 61, 145, 0.12);
       }
 
-
       /* Button Tenor */
       .tenor-buttons {
         display: flex;
@@ -251,10 +248,10 @@
         margin-top: 24px;
         background: #0f3d91;
         border-radius: 28px;
-        padding: 32px;
+        padding: 32px 24px;
         color: #fff;
         display: grid;
-        gap: 10px;
+        gap: 12px;
         place-items: center;
         text-align: center;
       }
@@ -271,16 +268,13 @@
         line-height: 1.05;
       }
       .result-card__meta {
-        margin: 0;
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 1rem;
+        margin: 0 0 8px;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.95rem;
       }
-      .hidden {
-        display: none;
-      }
-          /* BAGIAN WA DITAMBAHKAN */
-      .wa-button {
-        margin-top: 16px;
+
+      /* DESAIN TOMBOL SAMA PERSIS DENGAN GAMBAR CONTOH */
+      .btn-calc {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -288,29 +282,31 @@
         width: 100%;
         min-height: 48px;
         background-color: #25d366;
-        color: #fff;
-        border-radius: 16px;
-        font-weight: 700;
-        font-size: 0.95rem;
-        text-decoration: none;
-        transition: all 0.2s ease;
+        color: #ffffff;
         border: none;
+        border-radius: 14px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
         cursor: pointer;
-        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+        transition: background-color 0.2s ease, transform 0.1s ease;
+        padding: 0 16px;
       }
-      .wa-button:hover {
-        background-color: #20ba5a;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+      .btn-calc:hover {
+        background-color: #20ba56;
       }
-      .wa-button:active {
-        transform: translateY(0);
+      .btn-calc:active {
+        transform: scale(0.99);
       }
-      .wa-button svg {
+      .btn-calc svg {
         width: 20px;
         height: 20px;
         fill: currentColor;
         flex-shrink: 0;
+      }
+
+      .hidden {
+        display: none !important;
       }
     </style>
   </head>
@@ -318,18 +314,14 @@
     <div class="page-wrap">
       <article class="panel" aria-label="Kalkulator cicilan motor">
         
-
-        <!-- Tombol Close X (hanya teks) -->
         <button class="close-btn" onclick="closePage()" aria-label="Tutup">
           ×
         </button>
 
-
         <header class="panel__header">
-          <h1 class="panel__title">Suzuki Access 125</h1>
+          <h1 class="panel__title">Suzuki Satria F150</h1>
           <p class="panel__subtitle">Detail lengkap spesifikasi dan simulasi kredit motor</p>
         </header>
-
 
         <div class="tabs" role="tablist" aria-label="Navigasi kalkulator">
           <button class="tab" role="tab" aria-selected="false" type="button" onclick="goToDetailMotor()">
@@ -339,7 +331,6 @@
             Kalkulator Cicilan
           </button>
         </div>
-
 
         <section class="content">
           <div class="hero">
@@ -355,7 +346,6 @@
               <p class="hero__text">Hitung cicilan mudah dan cepat</p>
             </div>
           </div>
-
 
           <div class="card">
             <div class="card__block">
@@ -374,20 +364,16 @@
                 </div>
               </div>
 
-
-              <form class="form-grid" action="#" novalidate>
+              <form class="form-grid" action="#" novalidate onsubmit="return false;">
                 <div class="form-group">
                   <label for="hargaMotor">Harga Motor</label>
-                  <input id="hargaMotor" name="hargaMotor" type="text" value="Rp 27.550.000" readonly />
+                  <input id="hargaMotor" name="hargaMotor" type="text" value="Rp 36.100.000" readonly />
                 </div>
-
 
                 <div class="form-group">
                   <label for="dp">Down Payment (DP)</label>
                   <select id="dp" name="dp">
                     <option value="" disabled selected>Pilih DP</option>
-                                        <option value="3000000">Rp 3.000.000</option>
-                    <option value="3500000">Rp 3.500.000</option>
                     <option value="4000000">Rp 4.000.000</option>
                     <option value="4500000">Rp 4.500.000</option>
                     <option value="5000000">Rp 5.000.000</option>
@@ -404,7 +390,6 @@
                   </select>
                 </div>
 
-
                 <div class="form-group">
                   <label>Tenor (Jangka Waktu)</label>
                   <div class="tenor-buttons" id="tenorButtons">
@@ -416,215 +401,131 @@
                 </div>
               </form>
 
-
               <div class="result-card hidden" id="resultCard" aria-live="polite">
                 <p class="result-card__label">Angsuran yang dibayar</p>
                 <p class="result-card__value" id="monthlyPayment">Rp 0</p>
                 <p class="result-card__meta" id="resultNote">Pilih Down Payment dan tenor untuk melihat angsuran.</p>
-                              <!-- BAGIAN WA DITAMBAHKAN -->
-                <a class="wa-button" id="waSalesBtn" target="_blank" href="#">
+                
+                <a href="#" id="whatsappBtn" class="btn-calc" target="_blank">
                   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.5-5.739-1.453L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.858.002-2.634-1.02-5.11-2.885-6.978C16.578 1.889 14.1 .865 11.474.865 6.037.865 1.619 5.284 1.616 10.722c-.001 1.816.501 3.593 1.45 5.171l-.988 3.604 3.702-.97L6.647 19.15zM17.886 14.61c-.305-.152-1.802-.888-2.08-.99-.278-.101-.48-.152-.68.152-.2.304-.775.99-.95 1.192-.175.202-.35.227-.655.076-.305-.152-1.287-.475-2.45-1.514-.906-.809-1.518-1.809-1.695-2.113-.177-.305-.019-.47.133-.62.136-.136.305-.355.457-.532.152-.177.202-.304.304-.506.102-.203.051-.38-.025-.532-.076-.152-.68-1.64-.933-2.253-.247-.594-.497-.513-.68-.523-.175-.01-.377-.012-.578-.012-.202 0-.53.076-.807.38-.278.304-1.062 1.039-1.062 2.532s1.087 2.934 1.238 3.136c.152.202 2.138 3.262 5.178 4.57.723.311 1.286.498 1.725.637.726.23 1.387.197 1.91.119.582-.088 1.802-.736 2.055-1.447.253-.711.253-1.32.177-1.447-.076-.126-.278-.202-.583-.354z"/>
+                    <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.964 9.964 0 0 0 1.333 4.993L2 22l5.233-1.371a9.936 9.936 0 0 0 4.777 1.212c5.505 0 9.99-4.477 9.991-9.986C22.002 6.478 17.518 2 12.012 2zm5.832 14.288c-.255.719-1.488 1.314-2.043 1.396-.51.074-1.176.134-3.411-.794-2.856-1.185-4.664-4.108-4.806-4.298-.143-.189-1.144-1.522-1.144-2.903 0-1.381.714-2.062.969-2.346.255-.284.561-.355.748-.355.187 0 .374.002.536.01.169.008.397-.065.621.474.226.541.776 1.895.843 2.037.067.142.112.308.018.498-.095.19-.143.308-.284.474-.143.166-.3.37-.428.498-.143.142-.293.298-.126.588.167.289.743 1.226 1.594 1.984 1.099.979 2.023 1.282 2.312 1.424.289.142.459.119.63-.076.17-.194.726-.844.919-1.129.193-.284.386-.237.652-.138.266.1.1.693.308 1.432c.208.739 1.314.979 1.484 1.074.17.095.34.142.509.047.169-.095 1.054-1.226.801-1.944z"/>
                   </svg>
                   Chat sales untuk mendapatkan diskon lebih
                 </a>
-</div>
+              </div>
             </div>
           </div>
         </section>
       </article>
     </div>
 
-
     <script>
       const tenorButtons = document.querySelectorAll('.tenor-btn');
       const tenorInput = document.getElementById('tenor');
-
 
       const dpSelect = document.getElementById('dp');
       const resultCard = document.getElementById('resultCard');
       const monthlyPayment = document.getElementById('monthlyPayment');
       const resultNote = document.getElementById('resultNote');
-
+      const whatsappBtn = document.getElementById('whatsappBtn');
 
       // FORMAT RUPIAH
       function formatRupiah(value) {
         return "Rp " + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       }
 
-
       function updateInstallment() {
         const dpValue = Number(dpSelect.value);
         const tenorValue = Number(tenorInput.value);
         let monthly = 0;
 
-
-                // DP 3.000.000
-        if (dpValue == 3000000 && tenorValue == 12) {
-          monthly = 2740000;
-        }
-        else if (dpValue == 3000000 && tenorValue == 24) {
-          monthly = 1142000;
-        }
-        else if (dpValue == 3000000 && tenorValue == 36) {
-          monthly = 11380000;
-        }
-        // DP 3.500.000
-        else if (dpValue == 3500000 && tenorValue == 12) {
-          monthly = 2686000;
-        }
-        else if (dpValue == 3500000 && tenorValue == 24) {
-          monthly = 1120000;
-        }
-        else if (dpValue == 3500000 && tenorValue == 36) {
-          monthly = 1116000;
-        }
-        // DP 4.000.000
-        else if (dpValue == 4000000 && tenorValue == 12) {
-          monthly = 2632000;
-        }
-        else if (dpValue == 4000000 && tenorValue == 24) {
-          monthly = 1097000;
-        }
-        else if (dpValue == 4000000 && tenorValue == 36) {
-          monthly = 1093000;
-        }
-        // DP 4.500.000
-        else if (dpValue == 4500000 && tenorValue == 12) {
-          monthly = 2578000;
-        }
-        else if (dpValue == 4500000 && tenorValue == 24) {
-          monthly = 1075000;
-        }
-        else if (dpValue == 4500000 && tenorValue == 36) {
-          monthly = 1071000;
-        }
-        // DP 5.000.000
-        else if (dpValue == 5000000 && tenorValue == 12) {
-          monthly = 2542000;
-        }
-        else if (dpValue == 5000000 && tenorValue == 24) {
-          monthly = 1052000;
-        }
-        else if (dpValue == 5000000 && tenorValue == 36) {
-          monthly = 1048000;
-        }
-        // DP 5.500.000
-        else if (dpValue == 5500000 && tenorValue == 12) {
-          monthly = 2471000;
-        }
-        else if (dpValue == 5500000 && tenorValue == 24) {
-          monthly = 1030000;
-        }
-        else if (dpValue == 5500000 && tenorValue == 36) {
-          monthly = 1026000;
-        }
-        // DP 6.000.000
-        else if (dpValue == 6000000 && tenorValue == 12) {
-          monthly = 2417000;
-        }
-        else if (dpValue == 6000000 && tenorValue == 24) {
-          monthly = 1343000;
-        }
-        else if (dpValue == 6000000 && tenorValue == 36) {
-          monthly = 1003000;
-        }
-        // DP 6.500.000
-        else if (dpValue == 6500000 && tenorValue == 12) {
-          monthly = 2363000;
-        }
-        else if (dpValue == 6500000 && tenorValue == 24) {
-          monthly = 1314000;
-        }
-        else if (dpValue == 6500000 && tenorValue == 36) {
-          monthly = 981000;
-        }
-        // DP 7.000.000
-        else if (dpValue == 7000000 && tenorValue == 12) {
-          monthly = 2309000;
-        }
-        else if (dpValue == 7000000 && tenorValue == 24) {
-          monthly = 1284000;
-        }
-        else if (dpValue == 7000000 && tenorValue == 36) {
-          monthly = 959000;
-        }
-        // DP 7.500.000
-        else if (dpValue == 7500000 && tenorValue == 12) {
-          monthly = 2255000;
-        }
-        else if (dpValue == 7500000 && tenorValue == 24) {
-          monthly = 1254000;
-        }
-        else if (dpValue == 7500000 && tenorValue == 36) {
-          monthly = 936000;
-        }
-        // DP 8.000.000
-        else if (dpValue == 8000000 && tenorValue == 12) {
-          monthly = 2202000;
-        }
-        else if (dpValue == 8000000 && tenorValue == 24) {
-          monthly = 1225000;
-        }
-        else if (dpValue == 8000000 && tenorValue == 36) {
-          monthly = 914000;
-        }
-        // DP 8.500.000
-        else if (dpValue == 8500000 && tenorValue == 12) {
-          monthly = 2148000;
-        }
-        else if (dpValue == 8500000 && tenorValue == 24) {
-          monthly = 1195000;
-        }
-        else if (dpValue == 8500000 && tenorValue == 36) {
-          monthly = 891000;
-        }
-        // DP 9.000.000
-        else if (dpValue == 9000000 && tenorValue == 12) {
-          monthly = 2094000;
-        }
-        else if (dpValue == 9000000 && tenorValue == 24) {
-          monthly = 1166000;
-        }
-        else if (dpValue == 9000000 && tenorValue == 36) {
-          monthly = 869000;
-        }
-        // DP 9.500.000
-        else if (dpValue == 9500000 && tenorValue == 12) {
-          monthly = 2040000;
-        }
-        else if (dpValue == 9500000 && tenorValue == 24) {
-          monthly = 1136000;
-        }
-        else if (dpValue == 9500000 && tenorValue == 36) {
-          monthly = 846000;
-        }
-        // DP 10.000.000
-        else if (dpValue == 10000000 && tenorValue == 12) {
-          monthly = 1987000;
-        }
-        else if (dpValue == 10000000 && tenorValue == 24) {
-          monthly = 1136000;
-        }
-        else if (dpValue == 10000000 && tenorValue == 36) {
-          monthly = 824000;
+        // Proteksi awal jika DP belum dipilih pengguna
+        if (!dpSelect.value) {
+          resultCard.classList.add("hidden");
+          return;
         }
 
+        // Data Suzuki Satria F150 (Satria Pro)
+        if (dpValue == 4000000) {
+            if (tenorValue == 12) monthly = 3587000;
+            else if (tenorValue == 24) monthly = 1962000; 
+            else if (tenorValue == 36) monthly = 1456000;
+        }
+        else if (dpValue == 4500000) {
+            if (tenorValue == 12) monthly = 3534000;
+            else if (tenorValue == 24) monthly = 1933000;
+            else if (tenorValue == 36) monthly = 1434000;
+        }
+        else if (dpValue == 5000000) {
+            if (tenorValue == 12) monthly = 3480000;
+            else if (tenorValue == 24) monthly = 1903000;
+            else if (tenorValue == 36) monthly = 1411000;
+        }
+        else if (dpValue == 5500000) {
+            if (tenorValue == 12) monthly = 3426000;
+            else if (tenorValue == 24) monthly = 1874000;
+            else if (tenorValue == 36) monthly = 1389000;
+        }
+        else if (dpValue == 6000000) {
+            if (tenorValue == 12) monthly = 3372000;
+            else if (tenorValue == 24) monthly = 1844000;
+            else if (tenorValue == 36) monthly = 1367000;
+        }
+        else if (dpValue == 6500000) {
+            if (tenorValue == 12) monthly = 3319000;
+            else if (tenorValue == 24) monthly = 1814000;
+            else if (tenorValue == 36) monthly = 1363000;
+        }
+        else if (dpValue == 7000000) {
+            if (tenorValue == 12) monthly = 3265000;
+            else if (tenorValue == 24) monthly = 1785000;
+            else if (tenorValue == 36) monthly = 1340000;
+        }
+        else if (dpValue == 7500000) {
+            if (tenorValue == 12) monthly = 3211000;
+            else if (tenorValue == 24) monthly = 1755000;
+            else if (tenorValue == 36) monthly = 1318000;
+        }
+        else if (dpValue == 8000000) {
+            if (tenorValue == 12) monthly = 3157000;
+            else if (tenorValue == 24) monthly = 1725000;
+            else if (tenorValue == 36) monthly = 1295000;
+        }
+        else if (dpValue == 8500000) {
+            if (tenorValue == 12) monthly = 3103000;
+            else if (tenorValue == 24) monthly = 1696000;
+            else if (tenorValue == 36) monthly = 1273000;
+        }
+        else if (dpValue == 9000000) {
+            if (tenorValue == 12) monthly = 3050000;
+            else if (tenorValue == 24) monthly = 1672000;
+            else if (tenorValue == 36) monthly = 1250000;
+        }
+        else if (dpValue == 9500000) {
+            if (tenorValue == 12) monthly = 2996000;
+            else if (tenorValue == 24) monthly = 1642000;
+            else if (tenorValue == 36) monthly = 1228000;
+        }
+        else if (dpValue == 10000000) {
+            if (tenorValue == 12) monthly = 2942000;
+            else if (tenorValue == 24) monthly = 1613000;
+            else if (tenorValue == 36) monthly = 1206000;
+        }
 
         // TAMPIL HASIL
 if (monthly > 0) {
   monthlyPayment.innerHTML = formatRupiah(monthly);
 
-  // ==========================================
-  // PERBAIKAN LOGIKA WA (NAMA, DP, ANGSURAN, TENOR)
-  // ==========================================
+  // ========================================================
+  // LOGIKA PESAN WA DINAMIS (BISA UNTUK SEMUA JENIS MOTOR)
+  // ========================================================
   const motorName = document.querySelector('.panel__title').innerText.trim();
   const installmentText = formatRupiah(monthly);
   
-  // Ambil teks DP yang sedang dipilih dari dropdown (biar muncul format Rp-nya di WA)
+  // Mengambil teks dari option DP yang dipilih (ex: "Rp 3.000.000")
   const dpText = dpSelect.options[dpSelect.selectedIndex].text; 
 
-  // Susun kalimat yang jauh lebih lengkap & jelas untuk Sales
+  // Format kalimat pesan WhatsApp (Menggunakan '\n' untuk baris baru)
   const textMessage = `Halo Sales Suzuki, saya tertarik dengan unit *${motorName}*.\n\n` +
                       `Saya sudah mencoba simulasi di website dengan detail:\n` +
                       `- Down Payment (DP): ${dpText}\n` +
@@ -632,19 +533,20 @@ if (monthly > 0) {
                       `- Angsuran: *${installmentText}/bulan*\n\n` +
                       `Boleh minta info lebih lanjut terkait ketersediaan unit dan diskonnya? Terima kasih.`;
 
-  // Gunakan kode negara 62 (bukan 08) agar teks terbaca sempurna oleh WhatsApp
+  // Menggunakan kode negara 62 agar parameter pesan teks ter-encode dengan sempurna
   const waUrl = `https://wa.me/6282299318387?text=${encodeURIComponent(textMessage)}`;
 
-  const waBtn = document.getElementById('waSalesBtn');
-  if (waBtn) {
-    waBtn.href = waUrl;
-  }
+  const waBtn = document.getElementById('whatsappBtn'); // Menggunakan ID yang sesuai dengan HTML
+if (waBtn) {
+  waBtn.href = waUrl;
+}
   
   resultNote.innerHTML = "Cicilan selama " + tenorValue + " bulan";
   resultCard.classList.remove("hidden");
+} else {
+  resultCard.classList.add("hidden");
 }
       }
-
 
       // BUTTON TENOR
       tenorButtons.forEach(button => {
@@ -658,33 +560,29 @@ if (monthly > 0) {
         });
       });
 
-
       // DP CHANGE
       dpSelect.addEventListener("change", updateInstallment);
-
 
       // CLOSE BUTTON
       function closePage() {
         if (confirm("Apakah Anda yakin ingin kembali ke spesifikasi motor?")) {
-          window.location.href = "../SPESIFIKASI/index_accsess125.html";
+          window.location.href = "../SPESIFIKASI/index_satriapro.html";
         }
       }
 
-
+      // NAVIGASI TABS
       function goToDetailMotor() {
         document.querySelector('.tab:nth-child(1)').classList.add('tab--active');
         document.querySelector('.tab:nth-child(2)').classList.remove('tab--active');
         setTimeout(() => {
-          window.location.href = "../SPESIFIKASI/index_accsess125.html";
+          window.location.href = "../SPESIFIKASI/index_satriapro.html";
         }, 100);
       }
-
 
       function stayInKalkulator() {
         document.querySelector('.tab:nth-child(1)').classList.remove('tab--active');
         document.querySelector('.tab:nth-child(2)').classList.add('tab--active');
       }
-
 
       // 1. AMBIL PARAMETER URL (ID MOTOR & ASAL HALAMAN)
 // ========================================================
@@ -701,7 +599,7 @@ function formatRupiahKalkulator(value) {
 // 2. FETCH HARGA DARI DATABASE (HANYA MENGGANTI HARGA MOTOR)
 // ========================================================
 if (motorId) {
-  fetch(`http://localhost:5000/api/motors`)
+  fetch(`/api/motors`)
     .then(res => res.json())
     .then(data => {
       // Mencari data motor berdasarkan ID yang dikirim
@@ -737,7 +635,8 @@ function closePage() {
 // Jika tab "Detail Motor" diklik, arahkan ke fungsi yang sama
 function goToDetailMotor() {
   window.location.href = `../KATALOG/detail_motor.html?id=${motorId}&from=${asalHalaman}`;
-}
+
+      };
     </script>
   </body>
 </html>
