@@ -1,147 +1,209 @@
+
 const express = require('express');
-const mysql = require('mysql2');
-const cors = require('cors');
-const path = require('path');
+const mysql = require('mysql2/promise');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
 
-// Middleware
-app.use(cors());
+// ==================== MIDDLEWARE ====================
+
 app.use(express.json());
-app.use(express.static(path.join(__dirname)));
 
-// Route utama langsung redirect ke Beranda
+// ==================== KONEKSI DATABASE TiDB CLOUD ====================
+
+const db = mysql.createPool({
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 4000),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    ssl: {
+        minVersion: 'TLSv1.2',
+        rejectUnauthorized: true
+    },
+    waitForConnections: true,
+    connectionLimit: 5,
+    queueLimit: 0
+});
+
+// ==================== HALAMAN UTAMA ====================
+
 app.get('/', (req, res) => {
     res.redirect('/BERANDA/index_beranda.html');
 });
 
-// Koneksi ke Database MySQL
-const db = mysql.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
-});
-
-db.connect((err) => {
-    if (err) {
-        console.error('Koneksi ke database gagal: ' + err.stack);
-        return;
-    }
-    console.log('Berhasil terhubung ke Database');
-});
-
 // ==================== ENDPOINT API ====================
 
-// 1. API Login Admin
-app.post('/api/login', (req, res) => {
-    const { username, password } = req.body;
-    const sql = "SELECT * FROM admins WHERE username = ? AND password = ?";
-    
-    db.query(sql, [username, password], (err, result) => {
-        if (err) return res.status(500).json({ success: false, message: err.message });
-        
+// 1. API LOGIN ADMIN
+app.post('/api/login', async (req, res) => {
+    try {
+        const { username, password } = req.body;
+
+        const sql = `
+            SELECT id, username, nama_lengkap
+            FROM admins
+            WHERE username = ? AND password = ?
+        `;
+
+        const [result] = await db.query(sql, [username, password]);
+
         if (result.length > 0) {
-            res.json({ success: true, message: 'Login berhasil!', user: result[0] });
-        } else {
-            res.status(401).json({ success: false, message: 'Username atau Password salah!' });
-        }
-    });
-});
-
-// 2. API Mengambil Semua Data Motor & Summary Dashboard (DENGAN VARIAN)
-app.get('/api/motors', (req, res) => {
-    const sqlMotors = "SELECT * FROM motors";
-    const sqlSummary = `
-        SELECT 
-            COUNT(id) AS total_motor, 
-            AVG(harga) AS rata_harga, 
-            MAX(updated_at) AS terakhir_update 
-        FROM motors
-    `;
-
-    db.query(sqlMotors, async (err, motorsResult) => {
-        if (err) return res.status(500).json({ error: err.message });
-
-        // Loop untuk mengambil data varian dari tabel motor_variants untuk setiap motor
-        for (let motor of motorsResult) {
-            motor.variants = await new Promise((resolve) => {
-                db.query("SELECT * FROM motor_variants WHERE motor_id = ?", [motor.id], (err, results) => {
-                    resolve(err ? [] : results);
-                });
+            return res.json({
+                success: true,
+                message: 'Login berhasil!',
+                user: result[0]
             });
         }
 
-        db.query(sqlSummary, (err, summaryResult) => {
-            if (err) return res.status(500).json({ error: err.message });
-
-            // Mengirim data gabungan (motors + variants + summary)
-            res.json({
-                motors: motorsResult,
-                summary: summaryResult[0]
-            });
+        return res.status(401).json({
+            success: false,
+            message: 'Username atau Password salah!'
         });
-    });
+
+    } catch (err) {
+        console.error('Login error:', err.message);
+        return res.status(500).json({
+            success: false,
+            message: 'Terjadi kesalahan pada server.'
+        });
+    }
 });
 
-// 3. API Update Harga OTR, Harga OP, dan Spesifikasi
-app.put('/api/motors/:id', (req, res) => {
-    const { id } = req.params;
-    const fields = req.body;
+// 2. API MENGAMBIL SEMUA DATA MOTOR DAN VARIAN
+app.get('/api/motors', async (req, res) => {
+    try {
+        const [motorsResult] = await db.query(
+            'SELECT * FROM motors'
+        );
 
-    // Filter out fields that are undefined or not in the database schema
-    const allowedFields = ['harga', 'mesin', 'transmisi', 'konsumsi_bbm', 'berat', 'keunggulan'];
-    const updateParts = [];
-    const values = [];
+        const motorsWithVariants = await Promise.all(
+            motorsResult.map(async (motor) => {
+                const [variants] = await db.query(
+                    'SELECT * FROM motor_variants WHERE motor_id = ?',
+                    [motor.id]
+                );
 
-    for (const key of allowedFields) {
-        if (fields[key] !== undefined) {
-            updateParts.push(`${key} = ?`);
-            values.push(fields[key]);
+                return {
+                    ...motor,
+                    variants: variants
+                };
+            })
+        );
+
+        const sqlSummary = `
+            SELECT
+                COUNT(id) AS total_motor,
+                AVG(harga) AS rata_harga,
+                MAX(updated_at) AS terakhir_update
+            FROM motors
+        `;
+
+        const [summaryResult] = await db.query(sqlSummary);
+
+        return res.json({
+            motors: motorsWithVariants,
+            summary: summaryResult[0]
+        });
+
+    } catch (err) {
+        console.error('Get motors error:', err.message);
+        return res.status(500).json({
+            error: 'Gagal mengambil data motor.'
+        });
+    }
+});
+
+// 3. API UPDATE HARGA DAN SPESIFIKASI MOTOR
+app.put('/api/motors/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const fields = req.body;
+
+        const allowedFields = [
+            'harga',
+            'mesin',
+            'transmisi',
+            'konsumsi_bbm',
+            'berat',
+            'keunggulan'
+        ];
+
+        const updateParts = [];
+        const values = [];
+
+        for (const key of allowedFields) {
+            if (fields[key] !== undefined) {
+                updateParts.push(`${key} = ?`);
+                values.push(fields[key]);
+            }
         }
-    }
 
-    if (updateParts.length === 0) {
-        return res.status(400).json({ success: false, message: 'Tidak ada data yang dikirim untuk diperbarui' });
-    }
+        if (updateParts.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Tidak ada data yang dikirim untuk diperbarui.'
+            });
+        }
 
-    // Selalu update waktu updated_at
-    updateParts.push(`updated_at = NOW()`);
-    values.push(id); // push id for WHERE clause
+        updateParts.push('updated_at = NOW()');
+        values.push(id);
 
-    const sqlUpdate = `
-        UPDATE motors 
-        SET ${updateParts.join(', ')} 
-        WHERE id = ?
-    `;
-    
-    db.query(sqlUpdate, values, (err, result) => {
-        if (err) return res.status(500).json({ success: false, error: err.message });
-        
+        const sqlUpdate = `
+            UPDATE motors
+            SET ${updateParts.join(', ')}
+            WHERE id = ?
+        `;
+
+        const [result] = await db.query(sqlUpdate, values);
+
         if (result.affectedRows === 0) {
-            return res.status(404).json({ success: false, message: 'Data motor tidak ditemukan!' });
+            return res.status(404).json({
+                success: false,
+                message: 'Data motor tidak ditemukan!'
+            });
         }
-        
-        res.json({ success: true, message: 'Data motor berhasil diperbarui!' });
-    });
+
+        return res.json({
+            success: true,
+            message: 'Data motor berhasil diperbarui!'
+        });
+
+    } catch (err) {
+        console.error('Update motor error:', err.message);
+        return res.status(500).json({
+            success: false,
+            message: 'Gagal memperbarui data motor.'
+        });
+    }
 });
 
-// 4. API Mengambil Detail 1 Motor berdasarkan ID
-app.get('/api/motors/:id', (req, res) => {
-    const { id } = req.params;
-    const sql = "SELECT * FROM motors WHERE id = ?";
+// 4. API DETAIL MOTOR BERDASARKAN ID
+app.get('/api/motors/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const [result] = await db.query(
+            'SELECT * FROM motors WHERE id = ?',
+            [id]
+        );
+
+        if (result.length === 0) {
+            return res.status(404).json({
+                message: 'Motor tidak ditemukan.'
+            });
+        }
+
+        return res.json(result[0]);
+
+    } catch (err) {
+        console.error('Detail motor error:', err.message);
+        return res.status(500).json({
+            error: 'Gagal mengambil detail motor.'
+        });
+    }
+});
+
+// ==================== EXPORT UNTUK VERCEL ====================
+
+module.exports = app;
     
-    db.query(sql, [id], (err, result) => {
-        if (err) return res.status(500).json({ error: err.message });
-        if (result.length === 0) return res.status(404).json({ message: 'Motor tidak ditemukan' });
-        
-        res.json(result[0]);
-    });
-});
-
-// Menjalankan Server
-app.listen(PORT, () => {
-    console.log(`Server backend berjalan di http://localhost:${PORT}`);
-});
