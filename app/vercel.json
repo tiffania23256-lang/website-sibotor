@@ -1,2 +1,10 @@
 
-{}
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/BERANDA/index_beranda.html",
+      "permanent": false
+    }
+  ]
+}
